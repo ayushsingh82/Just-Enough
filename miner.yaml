@@ -1,0 +1,24 @@
+# Track 2 provider: SSL_VERIFICATION_CERT via a real TLS handshake (Node tls, system CA store).
+# Replace base_url with the PUBLIC deployed URL, and id with an unused number, before registering.
+version: "1"
+kind: miner
+id: 0
+slug: tls-handshake-router
+name: TLS Handshake Verifier (Router)
+base_url: https://REPLACE-WITH-DEPLOYED-URL
+endpoints:
+  - path: /check
+    external_path: /api/miner/ssl-verification
+    method: GET
+    description: Whether the TLS certificate of a public hostname is currently valid and trusted, from a live handshake against the system CA store. Returns certificate_valid (bool), plus reason, valid_to and issuer.
+    intents: [SSL_VERIFICATION_CERT]
+    params:
+      query:
+        required:
+          - name: host
+            type: string
+            intents: ["*"]
+            description: Public hostname, e.g. github.com
+semantics:
+  supported_intents:
+    - SSL_VERIFICATION_CERT
