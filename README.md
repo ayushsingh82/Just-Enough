@@ -1,55 +1,98 @@
-# Procurement Router
+# Just-Enough
 
-> Don't buy a fixed number of answers. Buy **just enough** — one miner when the question is easy, more only when miners disagree — and prove it with a published benchmark: **cost per verified correct answer**.
+**Buy only as many answers as you need.** Just-Enough is a procurement router for the Telegraph miner network. It benchmarks buying policies against ground truth and reports the metric that matters: **cost per verified correct answer**.
 
-- **Hackathon:** Telegraph Season II (Nov 1 – Dec 1, 2026)
-- **Mission:** 10 Model Economy, Route 2 — "Procurement, not selection" (bounties issue #198; no visible app on that route on 2026-11-25)
-- **Network:** Ethereum Sepolia testnet. Testnet results are labelled as testnet.
+- **Event:** Telegraph Hackathon Season II
+- **Mission:** 10 Model Economy, Route 2 (procurement, not selection)
+- **Network:** Ethereum Sepolia testnet. Results from testnet or mock mode are labelled as such.
 
-## The problem
-Agents either always buy one answer (cheap, sometimes wrong) or always buy several (reliable, wasteful). There's no evidence-based policy for *how much intelligence to buy per question*.
+## Why
 
-## What it does
-Given a question set and a budget, the router runs buying **policies** against live Telegraph miners and scores them against ground truth:
+Agents either always buy one answer (cheap, sometimes wrong) or always buy several (reliable, wasteful). There is no evidence-based policy for how much to buy per question. Just-Enough measures it.
+
+## Policies
+
 | Policy | Behaviour |
 |---|---|
-| `single` | Buy top-ranked miner only |
-| `fixed3` | Always buy 3, take median/majority |
-| `adaptive` (ours) | Buy 1; buy a 2nd; stop if they agree within tolerance; else buy a 3rd (up to cap) |
+| `single` | Buy the top-ranked miner only |
+| `fixed3` | Always buy three and take the median |
+| `adaptive` | Buy two; buy a third only if they disagree beyond tolerance |
 
-Output: accuracy, total spend, **cost per verified correct answer**, and a Pareto table (cost vs accuracy). Differs from budget-cap tools (e.g. plumb): this decides *how many miners to buy per question*, not just a spend ceiling.
+Each run is graded against a public reference value fetched at question time. Output: accuracy, total spend, average miners bought, and cost per verified correct answer.
 
-## Intents used (benchmark on Deterministic intents so ground truth exists)
-| Intent | Class | Ground truth |
+## Application
+
+| Page | Purpose |
+|---|---|
+| `/` | Landing page |
+| `/dashboard` | Run a benchmark, compare policies, cost-per-correct chart |
+| `/runs` | Every policy run with error versus ground truth |
+| `/miners` | Ranked miners for any intent |
+| `/system` | Configuration health |
+
+## API
+
+| Route | Method | Description |
 |---|---|---|
-| `CRYPTO_PRICE_USD` (child of `CRYPTO_PRICE`) | Deterministic | Public reference API at same timestamp |
-| `FX_NOW_EUR` / similar (child of `FX_NOW`) | Deterministic | ECB/other public reference |
-| (stretch) `WEATHER_CHECK_*` | Deterministic | — |
+| `/api/benchmark` | POST | Run all policies. Body: `{ questions, budgetUsd, tolBps, currencies }` |
+| `/api/results` | GET | Latest summaries and raw runs |
+| `/api/miners?intent=FX_NOW_EUR` | GET | Ranked miners for an intent |
+| `/api/miner/ssl-verification` | POST | Provider endpoint (miner track) |
+| `/api/health` | GET | Config check, no secrets |
 
-Judgment intents (`LLM_OUTPUT_EVALUATION`, `TASK_EXECUTION_QUALITY`) are a stretch only; do **not** use them for the headline benchmark.
+## Getting started
 
-## How this one project is eligible for all 3 tracks
-| Track | Our entry | Evidence |
-|---|---|---|
-| **1. Apps & Agents** | The router: autonomous paid purchases via `/engine/v1/ask/{minerId}` and `/engine/v1/ask`, policy comparison, published benchmark | Receipts, per-policy ledger, results table, demo video |
-| **2. Miners / Providers** | A small deterministic miner on an intent with **few active miners** (choose after checking `/engine/v1/intents/{INTENT}/miners`; do not enter the crowded 59-miner price intent) | Registration id, activation status, sample calls |
-| **3. Evaluators** | A truth-source YAML (public no-auth API) for the **same** intent, from a different source than our miner | Eval-pool submission status |
+Requires Node.js 20+.
 
-Honesty rules: provider traffic from our own router = *internal testing*. Intents with existing evaluator packs by other teams (see md crowding section) should be avoided for Track 3 if possible.
-
-## Run (target)
 ```bash
 npm install
 cp .env.example .env.local
-npm run dev
-curl -X POST localhost:3000/api/benchmark -d '{"intent":"CRYPTO_PRICE_USD","questions":20,"budgetUsd":2}'
+npm run dev            # http://localhost:3000
+```
+
+Run a benchmark from the dashboard, or:
+
+```bash
+curl -X POST localhost:3000/api/benchmark \
+  -H 'content-type: application/json' \
+  -d '{"questions":6,"budgetUsd":1}'
 curl localhost:3000/api/results
 ```
 
-## Known limitations
-- Testnet; small sample sizes (state N and confidence honestly).
-- API-key path limited to 30 req/min; wallet/escrow path preferred for benchmark.
-- Ground-truth APIs have their own latency; tolerance windows documented.
+## Configuration
 
-## Submission links (fill in)
-- Demo video: _ · Public updates (3+ dates): _ · Anjoman listing: _ · Results post: _
+| Variable | Default | Description |
+|---|---|---|
+| `PAYMENT_MODE` | `mock` | `mock`, `escrow` or `apikey` |
+| `TELEGRAPH_NODE` | devnode URL | Telegraph node |
+| `ANJOMAN_API_KEY` | empty | Required for `apikey` mode |
+| `AGENT_PRIVATE_KEY` | empty | Throwaway testnet key for `escrow` mode |
+| `BUDGET_USD` | `1` | Hard spend cap per run |
+| `ASK_TIMEOUT_MS` | `20000` | Per-miner timeout |
+
+## Scripts
+
+```bash
+npm test      # unit tests (policies, agreement, escrow, SSL check)
+npm run lint
+npm run build
+```
+
+## Project structure
+
+```
+app/            Next.js App Router: pages and API routes
+components/     UI components
+lib/            policies, benchmark, escrow rail, Telegraph client, ground truth
+scripts/        live escrow and funding scripts
+test/           unit tests
+data/           benchmark results (JSON)
+```
+
+## Limitations
+
+- Testnet and mock results are not production evidence. Sample sizes are small.
+- The API-key path is limited to 30 requests per minute; escrow is preferred for benchmarks.
+- Ground-truth APIs have their own latency; tolerance windows are documented in `ARCHITECTURE.md`.
+
+See also `PLAN.md` and `ARCHITECTURE.md`.
