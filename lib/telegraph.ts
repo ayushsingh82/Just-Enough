@@ -29,7 +29,7 @@ export async function listMiners(intent: string): Promise<Miner[]> {
   const j = (await r.json()) as { miners?: Array<Record<string, unknown>> };
   const ranks = await fetchRanks(intent);
   return (j.miners ?? [])
-    .filter((m) => m.compatible !== false)
+    .filter((m) => m.compatible !== false && !/no declared field/i.test(String(m.compatibility_reason ?? '')))
     .map((m) => ({
       id: String(m.id),
       name: String(m.name ?? m.slug ?? m.id),
