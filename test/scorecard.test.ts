@@ -42,3 +42,9 @@ test('reassess reports verdict changes and new providers', () => {
   assert.ok(ch.some((c) => c.minerId === 'fresh' && c.kind === 'new'));
   assert.deepEqual(reassess(null, curr), []);
 });
+
+test('a provider paid several times with no usable answer is dropped', () => {
+  const rs = Array.from({ length: 3 }, () => run(1, buy('silent', undefined), buy('ok', 1)));
+  const v = Object.fromEntries(judge(minerScores(rs)).map((m) => [m.minerId, m.verdict]));
+  assert.equal(v.silent, 'drop');
+});

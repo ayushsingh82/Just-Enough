@@ -66,7 +66,7 @@ export function minerScores(runs: PolicyRun[], tolBps = 100): MinerScore[] {
 /**
  * Label each provider. "best" = most accurate (ties go to the cheaper cost per correct answer).
  * "equal-for-less" = within `slack` of the best accuracy at a lower cost per correct answer.
- * "drop" = enough samples and accuracy below `dropBelow`. Fewer than `minGraded` graded asks is not judged.
+ * "drop" = enough samples and accuracy below `dropBelow`, or `minGraded` paid asks with no usable answer at all. Fewer than `minGraded` graded asks is not judged.
  */
 export function judge(scores: MinerScore[], o: { minGraded?: number; slack?: number; dropBelow?: number } = {}): ScoredMiner[] {
   const minGraded = o.minGraded ?? 3;
@@ -78,7 +78,8 @@ export function judge(scores: MinerScore[], o: { minGraded?: number; slack?: num
   return scores
     .map((s): ScoredMiner => {
       let verdict: Verdict;
-      if (s.graded < minGraded) verdict = 'insufficient-data';
+      if (s.asks >= minGraded && s.answered === 0) verdict = 'drop';   // paid several times, never got a usable answer
+      else if (s.graded < minGraded) verdict = 'insufficient-data';
       else if (s.accuracy < dropBelow) verdict = 'drop';
       else if (best && s.minerId === best.minerId) verdict = 'best';
       else if (best && s.accuracy >= best.accuracy - slack && cpc(s) < cpc(best)) verdict = 'equal-for-less';

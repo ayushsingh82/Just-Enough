@@ -1,0 +1,611 @@
+{
+  "runs": [
+    {
+      "policy": "single",
+      "purchases": [
+        {
+          "minerId": "83159274",
+          "minerName": "TelegraphIntent",
+          "ok": true,
+          "value": 0.914315,
+          "costUsd": 0.01,
+          "receiptHash": "0x4d3e4e00880452d3a3a19a60e127b98263b49655abb16ac0d7736c35c852dcf6",
+          "durationMs": 4862
+        }
+      ],
+      "finalValue": 0.914315,
+      "totalCostUsd": 0.01,
+      "questionId": "q1-EUR",
+      "truth": 0.91794,
+      "errorBps": 39.49059851406398,
+      "correct": true
+    },
+    {
+      "policy": "fixed3",
+      "purchases": [
+        {
+          "minerId": "83159274",
+          "minerName": "TelegraphIntent",
+          "ok": true,
+          "value": 0.914315,
+          "costUsd": 0.01,
+          "receiptHash": "0x1aaf2c9f79eb5bd55a11790bf205eba6b6700dd4d572920ed54946198f0ef4be",
+          "durationMs": 2748
+        },
+        {
+          "minerId": "4283",
+          "minerName": "Gauge",
+          "ok": true,
+          "value": 0.916996,
+          "costUsd": 0.01,
+          "receiptHash": "0x18d7e1ed9314c58929d779bba9f7fd652d7f1e333a75cc0e5d508240262b84c7",
+          "durationMs": 3604
+        },
+        {
+          "minerId": "20260828",
+          "minerName": "PREFLIGHT Infrastructure Signals",
+          "ok": true,
+          "value": 0.9179364787956674,
+          "costUsd": 0.01,
+          "receiptHash": "0x2c4d34bdfb0f7394bd332e3649f5accfd61c26781ce683fb608e6ee5b222d834",
+          "durationMs": 5156
+        }
+      ],
+      "finalValue": 0.916996,
+      "totalCostUsd": 0.03,
+      "questionId": "q1-EUR",
+      "truth": 0.91794,
+      "errorBps": 10.28389655097223,
+      "correct": true
+    },
+    {
+      "policy": "adaptive",
+      "purchases": [
+        {
+          "minerId": "83159274",
+          "minerName": "TelegraphIntent",
+          "ok": true,
+          "value": 0.914315,
+          "costUsd": 0.01,
+          "receiptHash": "0xbc38ed8b5acae1f73ffe7597c6939b3c3a8bf5bdb5009e0111334b1af1c06856",
+          "durationMs": 2189
+        },
+        {
+          "minerId": "4283",
+          "minerName": "Gauge",
+          "ok": true,
+          "value": 0.916996,
+          "costUsd": 0.01,
+          "receiptHash": "0xb0166efa1d270fc46a31339df8ebd0aa389da6f6c27789cf330b814e3bca3792",
+          "durationMs": 3443
+        }
+      ],
+      "finalValue": 0.9156555,
+      "totalCostUsd": 0.02,
+      "questionId": "q1-EUR",
+      "truth": 0.91794,
+      "errorBps": 24.887247532518714,
+      "correct": true
+    },
+    {
+      "policy": "single",
+      "purchases": [
+        {
+          "minerId": "31007",
+          "minerName": "CBR FX Now",
+          "ok": true,
+          "costUsd": 0.01,
+          "receiptHash": "0x94a8a6bceff75132bb0a14982b436f7dc5bd76b2fd0ff30cf339e66faddf07be",
+          "durationMs": 6837
+        },
+        {
+          "minerId": "774921",
+          "minerName": "VeriReceipt Deterministic Oracle",
+          "ok": true,
+          "value": 1.4278,
+          "costUsd": 0.01,
+          "receiptHash": "0x5d83eb1d86d25e1c4b8639899405deb9397b447c324ed2c75635e83a881a0ad1",
+          "durationMs": 4781
+        }
+      ],
+      "finalValue": 1.4278,
+      "totalCostUsd": 0.02,
+      "questionId": "q2-CAD",
+      "truth": 1.4278,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "fixed3",
+      "purchases": [
+        {
+          "minerId": "31007",
+          "minerName": "CBR FX Now",
+          "ok": true,
+          "costUsd": 0.01,
+          "receiptHash": "0xfb61826ea6c0507b0918a3f2de4468a3c6f9c40803b940ab1737b871a5866cd6",
+          "durationMs": 2491
+        },
+        {
+          "minerId": "774921",
+          "minerName": "VeriReceipt Deterministic Oracle",
+          "ok": true,
+          "value": 1.4278,
+          "costUsd": 0.01,
+          "receiptHash": "0xa6180daf0a621868e61f3be29e0769cf52e448217fdb65c5ab36436fcb3abce4",
+          "durationMs": 3313
+        },
+        {
+          "minerId": "6223",
+          "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+          "ok": true,
+          "value": 1.4278,
+          "costUsd": 0.01,
+          "receiptHash": "0x33dd7999b249902185dc383c30626075c30d14b6a89203537d2c4ec8b04bbcfe",
+          "durationMs": 3555
+        },
+        {
+          "minerId": "1900999000",
+          "minerName": "ReferenceForge",
+          "ok": true,
+          "value": 1.42786,
+          "costUsd": 0.01,
+          "receiptHash": "0x679ecbd01fb8a93316b410a0f397758b4b960babb9e1779c6be721eec69b474b",
+          "durationMs": 3473
+        }
+      ],
+      "finalValue": 1.4278,
+      "totalCostUsd": 0.04,
+      "questionId": "q2-CAD",
+      "truth": 1.4278,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "adaptive",
+      "purchases": [
+        {
+          "minerId": "31007",
+          "minerName": "CBR FX Now",
+          "ok": true,
+          "costUsd": 0.01,
+          "receiptHash": "0x7bbefe8e307a04ca520f1fdad572a3dab183483be47671f5a3b63aff6b2582b2",
+          "durationMs": 2191
+        },
+        {
+          "minerId": "774921",
+          "minerName": "VeriReceipt Deterministic Oracle",
+          "ok": true,
+          "value": 1.4278,
+          "costUsd": 0.01,
+          "receiptHash": "0x2d40cb499b2e466bb0bc8f31447d6993cb7b5220e9decae2a909589f92fc2e1a",
+          "durationMs": 1989
+        },
+        {
+          "minerId": "6223",
+          "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+          "ok": true,
+          "value": 1.4278,
+          "costUsd": 0.01,
+          "receiptHash": "0x6b14d43523eb4cd2de555d2d1f280c4bf07bd344f14cf87169e033eebe668192",
+          "durationMs": 3336
+        }
+      ],
+      "finalValue": 1.4278,
+      "totalCostUsd": 0.03,
+      "questionId": "q2-CAD",
+      "truth": 1.4278,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "single",
+      "purchases": [
+        {
+          "minerId": "794004",
+          "minerName": "VerifyWire Typed SEK Reference Rate",
+          "ok": true,
+          "value": 10.3103,
+          "costUsd": 0.01,
+          "receiptHash": "0x84e7e5eaae327f91326dda7e0cdcab7852c6609af596c94768cc2ae406b19623",
+          "durationMs": 4748
+        }
+      ],
+      "finalValue": 10.3103,
+      "totalCostUsd": 0.01,
+      "questionId": "q3-SEK",
+      "truth": 10.3103,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "fixed3",
+      "purchases": [
+        {
+          "minerId": "794004",
+          "minerName": "VerifyWire Typed SEK Reference Rate",
+          "ok": true,
+          "value": 10.3103,
+          "costUsd": 0.01,
+          "receiptHash": "0x453772d0eb2435f54adec0ef8c6f854a26577255ac9b873c0d0ec0868fa34b8e",
+          "durationMs": 2000
+        },
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 10.3103,
+          "costUsd": 0.01,
+          "receiptHash": "0x19caacbed772a83dceffcf79e27094344a2c57fd770146f654db91a8998d7186",
+          "durationMs": 3746
+        },
+        {
+          "minerId": "794005",
+          "minerName": "VerifyWire Verified SEK Reference",
+          "ok": true,
+          "value": 10.3103,
+          "costUsd": 0.01,
+          "receiptHash": "0xeffe1f35ce2684ac09884fd3f6d4df8fc9e3608338787204f3b1ec4bf3a2bb60",
+          "durationMs": 3452
+        }
+      ],
+      "finalValue": 10.3103,
+      "totalCostUsd": 0.03,
+      "questionId": "q3-SEK",
+      "truth": 10.3103,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "adaptive",
+      "purchases": [
+        {
+          "minerId": "794004",
+          "minerName": "VerifyWire Typed SEK Reference Rate",
+          "ok": true,
+          "value": 10.3103,
+          "costUsd": 0.01,
+          "receiptHash": "0xd5220cd6b90514c04256adbd8d1685833a240c39a6bc818b2a6cd6147447eb4a",
+          "durationMs": 1901
+        },
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 10.3103,
+          "costUsd": 0.01,
+          "receiptHash": "0xf1a0523e051e2115a4382f7cef39af6283cf588fda8f6774afe41eac2997d80f",
+          "durationMs": 1980
+        }
+      ],
+      "finalValue": 10.3103,
+      "totalCostUsd": 0.02,
+      "questionId": "q3-SEK",
+      "truth": 10.3103,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "single",
+      "purchases": [
+        {
+          "minerId": "83159274",
+          "minerName": "TelegraphIntent",
+          "ok": true,
+          "value": 0.914315,
+          "costUsd": 0.01,
+          "receiptHash": "0xe724d9f11dbc7baaded97156b6f46c454b60f8eeac3ae2ffaa7ea62beb59a021",
+          "durationMs": 1755
+        }
+      ],
+      "finalValue": 0.914315,
+      "totalCostUsd": 0.01,
+      "questionId": "q4-EUR",
+      "truth": 0.91794,
+      "errorBps": 39.49059851406398,
+      "correct": true
+    },
+    {
+      "policy": "fixed3",
+      "purchases": [
+        {
+          "minerId": "83159274",
+          "minerName": "TelegraphIntent",
+          "ok": true,
+          "value": 0.914315,
+          "costUsd": 0.01,
+          "receiptHash": "0xd62d624898d06d57155b1cd8aa9a01fb2e3c7844fbef3bf9ba6bba9d78d9b605",
+          "durationMs": 1914
+        },
+        {
+          "minerId": "4283",
+          "minerName": "Gauge",
+          "ok": true,
+          "value": 0.916996,
+          "costUsd": 0.01,
+          "receiptHash": "0x5a80fff01e8694b237afe85d631ff215130fcd67cc637a69618428852ecb93d2",
+          "durationMs": 4248
+        },
+        {
+          "minerId": "20260828",
+          "minerName": "PREFLIGHT Infrastructure Signals",
+          "ok": true,
+          "value": 0.9179364787956674,
+          "costUsd": 0.01,
+          "receiptHash": "0xdd5d6ec25ab2d44f0f1dd9b7e734c48bc9b04cb0f17f29939433d7e743872a33",
+          "durationMs": 6775
+        }
+      ],
+      "finalValue": 0.916996,
+      "totalCostUsd": 0.03,
+      "questionId": "q4-EUR",
+      "truth": 0.91794,
+      "errorBps": 10.28389655097223,
+      "correct": true
+    },
+    {
+      "policy": "adaptive",
+      "purchases": [
+        {
+          "minerId": "83159274",
+          "minerName": "TelegraphIntent",
+          "ok": true,
+          "value": 0.914315,
+          "costUsd": 0.01,
+          "receiptHash": "0xbde31795b3ee3b05a5fe025ae32d188b4cef69582e77ce5e3e4fb5819d6e135a",
+          "durationMs": 1915
+        },
+        {
+          "minerId": "4283",
+          "minerName": "Gauge",
+          "ok": true,
+          "value": 0.916996,
+          "costUsd": 0.01,
+          "receiptHash": "0xaaf0b34c81d7443c058695e12adadbe9ff83ddee47c1096bf8388593c3be2a86",
+          "durationMs": 3314
+        }
+      ],
+      "finalValue": 0.9156555,
+      "totalCostUsd": 0.02,
+      "questionId": "q4-EUR",
+      "truth": 0.91794,
+      "errorBps": 24.887247532518714,
+      "correct": true
+    },
+    {
+      "policy": "single",
+      "purchases": [
+        {
+          "minerId": "31007",
+          "minerName": "CBR FX Now",
+          "ok": true,
+          "costUsd": 0.01,
+          "receiptHash": "0x55b21351f9e021d2aa69345652033543cc87e2dccb17592a402327cfa27ada66",
+          "durationMs": 3250
+        },
+        {
+          "minerId": "774921",
+          "minerName": "VeriReceipt Deterministic Oracle",
+          "ok": true,
+          "value": 1.4278,
+          "costUsd": 0.01,
+          "receiptHash": "0x95ce1df6ffb4b5d43ff6a651fdb3076fb5affca3db784be43ca4849a337e5d18",
+          "durationMs": 2466
+        }
+      ],
+      "finalValue": 1.4278,
+      "totalCostUsd": 0.02,
+      "questionId": "q5-CAD",
+      "truth": 1.4278,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "fixed3",
+      "purchases": [
+        {
+          "minerId": "31007",
+          "minerName": "CBR FX Now",
+          "ok": true,
+          "costUsd": 0.01,
+          "receiptHash": "0x4c201d5b85c31c3533797c105e95cf5b9798ce6396134fb7806c60b4805e97e2",
+          "durationMs": 4115
+        },
+        {
+          "minerId": "774921",
+          "minerName": "VeriReceipt Deterministic Oracle",
+          "ok": true,
+          "value": 1.4278,
+          "costUsd": 0.01,
+          "receiptHash": "0xa0cda9ae4698bb7f7270161920bfc066d185201076b13943bf692487d608b75e",
+          "durationMs": 3467
+        },
+        {
+          "minerId": "6223",
+          "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+          "ok": true,
+          "value": 1.4278,
+          "costUsd": 0.01,
+          "receiptHash": "0x956cb6904ac38365af9c44b294d1bd2c84a8ce484882686b175761d27c1d6980",
+          "durationMs": 2894
+        },
+        {
+          "minerId": "1900999000",
+          "minerName": "ReferenceForge",
+          "ok": true,
+          "value": 1.427975,
+          "costUsd": 0.01,
+          "receiptHash": "0x97901b3077b58290201d30004f40089c0ce9f964a709c40cb638c988f9a8d1a5",
+          "durationMs": 2039
+        }
+      ],
+      "finalValue": 1.4278,
+      "totalCostUsd": 0.04,
+      "questionId": "q5-CAD",
+      "truth": 1.4278,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "adaptive",
+      "purchases": [
+        {
+          "minerId": "31007",
+          "minerName": "CBR FX Now",
+          "ok": true,
+          "costUsd": 0.01,
+          "receiptHash": "0x1c08c8ed3392cf03ce7ca8dc2d0368aef5c5215d57330d16c9200fd7511759c2",
+          "durationMs": 3422
+        },
+        {
+          "minerId": "774921",
+          "minerName": "VeriReceipt Deterministic Oracle",
+          "ok": true,
+          "value": 1.4278,
+          "costUsd": 0.01,
+          "receiptHash": "0xcf092dc229b5cecb1da2251816e2b8776b4f7989b8006554d3518987d6716087",
+          "durationMs": 2453
+        },
+        {
+          "minerId": "6223",
+          "minerName": "Praman Desk Sovereign Compliance & Spend Guard Miner",
+          "ok": true,
+          "value": 1.4278,
+          "costUsd": 0.01,
+          "receiptHash": "0xfda74a3e35c9319bb6f43d9fe7115e492915160a60f8ce09aadb3ecf179594ae",
+          "durationMs": 3279
+        }
+      ],
+      "finalValue": 1.4278,
+      "totalCostUsd": 0.03,
+      "questionId": "q5-CAD",
+      "truth": 1.4278,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "single",
+      "purchases": [
+        {
+          "minerId": "794004",
+          "minerName": "VerifyWire Typed SEK Reference Rate",
+          "ok": true,
+          "value": 10.3103,
+          "costUsd": 0.01,
+          "receiptHash": "0x998b93813fa1c5166242237370662d9e9733428abcd0ac9d4f381a5453259e47",
+          "durationMs": 1852
+        }
+      ],
+      "finalValue": 10.3103,
+      "totalCostUsd": 0.01,
+      "questionId": "q6-SEK",
+      "truth": 10.3103,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "fixed3",
+      "purchases": [
+        {
+          "minerId": "794004",
+          "minerName": "VerifyWire Typed SEK Reference Rate",
+          "ok": true,
+          "value": 10.3103,
+          "costUsd": 0.01,
+          "receiptHash": "0xec9c82f8afd0b7c70183683195ee4352273f6463e9522f6d082aa44e085ca930",
+          "durationMs": 2390
+        },
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 10.3103,
+          "costUsd": 0.01,
+          "receiptHash": "0xfbf80c95e2104e4f73011d02e571da225998823199c49d17369d16d2a6586cf6",
+          "durationMs": 2106
+        },
+        {
+          "minerId": "794005",
+          "minerName": "VerifyWire Verified SEK Reference",
+          "ok": true,
+          "value": 10.3103,
+          "costUsd": 0.01,
+          "receiptHash": "0x24a8f1f519d575bf59a77d2574300b4a00d2310fc1ba16a205bbe53461217c4c",
+          "durationMs": 2023
+        }
+      ],
+      "finalValue": 10.3103,
+      "totalCostUsd": 0.03,
+      "questionId": "q6-SEK",
+      "truth": 10.3103,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "adaptive",
+      "purchases": [
+        {
+          "minerId": "794004",
+          "minerName": "VerifyWire Typed SEK Reference Rate",
+          "ok": true,
+          "value": 10.3103,
+          "costUsd": 0.01,
+          "receiptHash": "0xbcf0c0a312b8325490c8a499f3719e4b20c0bf23ef01f72a62afd2c352ff3f74",
+          "durationMs": 3523
+        },
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 10.3103,
+          "costUsd": 0.01,
+          "receiptHash": "0xda95f99e52c9d96e67c2be247ecb64b71f05d75b3d1565b229a891918bb3208d",
+          "durationMs": 1675
+        }
+      ],
+      "finalValue": 10.3103,
+      "totalCostUsd": 0.02,
+      "questionId": "q6-SEK",
+      "truth": 10.3103,
+      "errorBps": 0,
+      "correct": true
+    }
+  ],
+  "summaries": [
+    {
+      "policy": "single",
+      "n": 6,
+      "answered": 6,
+      "correct": 6,
+      "accuracy": 1,
+      "totalCostUsd": 0.08,
+      "avgMinersBought": 1.3333333333333333,
+      "costPerCorrectUsd": 0.013333333333333334
+    },
+    {
+      "policy": "fixed3",
+      "n": 6,
+      "answered": 6,
+      "correct": 6,
+      "accuracy": 1,
+      "totalCostUsd": 0.2,
+      "avgMinersBought": 3.3333333333333335,
+      "costPerCorrectUsd": 0.03333333333333333
+    },
+    {
+      "policy": "adaptive",
+      "n": 6,
+      "answered": 6,
+      "correct": 6,
+      "accuracy": 1,
+      "totalCostUsd": 0.14,
+      "avgMinersBought": 2.3333333333333335,
+      "costPerCorrectUsd": 0.023333333333333334
+    }
+  ],
+  "spentUsd": 0.42000000000000004,
+  "questions": 6,
+  "tolBps": 100,
+  "finishedAt": "2026-11-30T18:41:59.903Z",
+  "mode": "apikey"
+}
