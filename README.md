@@ -9,7 +9,7 @@ Just-Enough is a procurement router for the Telegraph miner network. It benchmar
 ![Network](https://img.shields.io/badge/Ethereum-Sepolia%20testnet-7C5CFF)
 ![Framework](https://img.shields.io/badge/Next.js-App%20Router-111111)
 ![Language](https://img.shields.io/badge/TypeScript-strict-363636)
-![Tests](https://img.shields.io/badge/tests-16%20passing-0F9D63)
+![Tests](https://img.shields.io/badge/tests-17%20passing-0F9D63)
 ![Track](https://img.shields.io/badge/Telegraph%20Season%20II-Mission%2010%20Model%20Economy-7C5CFF)
 
 [Demo video](https://youtu.be/9FXMwIvaqvY) · [Hackathon rules](https://hackathon.telegraphprotocol.com/rules) · [Mission issue #198](https://github.com/telegraphprotocol/bounties/issues/198) · [Anjoman](https://anjoman.ai)
@@ -145,6 +145,22 @@ VerifyWire FX Now returned the **inverse rate** (for example 1.0957 instead of 0
 
 The lever here was not how many answers to buy, but **which miner to buy from**. A per-miner accuracy record that drops a miner after a few wrong answers would have cut this run's cost by about a third. That is the next thing to test, and it is not built yet.
 
+### Run 2: same three currencies, a day later
+
+A second paid run on Sepolia: 6 questions, three policies, **$0.42**, a receipt on every answer (kept in `seed/results-run2.json`). Combined with run 1, total paid spend is **$1.26**.
+
+| Policy | Accuracy | Total spend | Cost per correct answer |
+|---|---|---|---|
+| `single` | 6 of 6 | $0.08 | $0.013 |
+| `fixed3` | 6 of 6 | $0.20 | $0.033 |
+| `adaptive` | 6 of 6 | $0.14 | $0.023 |
+
+- **Adaptive saved money this time** ($0.14 against $0.20 for fixed3), because the first two miners usually agreed. In run 1 it saved nothing, because VerifyWire FX Now was wrong every time. That supports the finding: the lever is which miner you buy from, not how many answers.
+- **The ranking moved between runs.** VerifyWire FX Now did not appear. TelegraphIntent was top ranked (6 of 6). The scorecard lists these changes.
+- **CBR FX Now was paid 6 times ($0.06) and returned no usable answer.** The scorecard now labels a provider `drop` after three paid asks with no usable answer.
+
+Limits are unchanged: three currencies, small samples, testnet. Only EUR, CAD and SEK have miners on the network, so a wider run was not possible.
+
 ### Limits of this evidence
 
 Three currencies, 12 questions, one day, testnet. It shows the method works and surfaces real miner behaviour. It is not a general law about adaptive buying.
@@ -164,6 +180,26 @@ Just-Enough is built for **Mission 10, Model Economy (#198)**. It also covers Se
 On the real FX run, the scorecard labels Gauge best (12/12) and VerifyWire FX Now `drop` (0/24, $0.24 spent, 29% of the run).
 
 Honest limits: this is a measurement and routing tool. It has **no NVIDIA-specific integration**, and it has only been measured on FX rates. Latency is end-to-end per paid call, as seen by the buyer. It works for any intent that has a checkable truth, but each new intent needs a ground-truth source.
+
+## MCP server
+
+`mcp/server.ts` is a stdio [MCP](https://modelcontextprotocol.io) server, so an agent (Claude Desktop, Claude Code and others) can use Just-Enough directly.
+
+| Tool | Cost | What it does |
+|---|---|---|
+| `provider_scorecard` | free | Per-provider accuracy, answer rate, latency, spend, cost per correct answer, verdict, and changes since the previous run |
+| `list_miners` | free | Ranked miners for an intent, such as `FX_NOW_EUR` |
+| `run_benchmark` | **paid** | Runs the three buying policies. **Refuses unless `confirm_spend` is true.** Budget is capped by `BUDGET_USD` (default 0.5) |
+
+```bash
+npm run mcp      # starts the server on stdio; reads .env.local if present
+```
+
+```json
+{ "mcpServers": { "just-enough": { "command": "npm", "args": ["run", "mcp", "--silent"], "cwd": "/path/to/just-enough" } } }
+```
+
+Without an `ANJOMAN_API_KEY` it runs in `mock` mode: no payments, fake numbers. The free tools never spend.
 
 ## Application
 
@@ -246,7 +282,7 @@ miner.yaml      provider manifest for the SSL endpoint
 ## Development
 
 ```bash
-npm test          # 16 unit tests, mock mode, no spend
+npm test          # 17 unit tests, mock mode, no spend
 npm run lint
 npm run build
 ```
