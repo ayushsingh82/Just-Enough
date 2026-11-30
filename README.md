@@ -9,7 +9,7 @@ Just-Enough is a procurement router for the Telegraph miner network. It benchmar
 ![Network](https://img.shields.io/badge/Ethereum-Sepolia%20testnet-7C5CFF)
 ![Framework](https://img.shields.io/badge/Next.js-App%20Router-111111)
 ![Language](https://img.shields.io/badge/TypeScript-strict-363636)
-![Tests](https://img.shields.io/badge/tests-12%20passing-0F9D63)
+![Tests](https://img.shields.io/badge/tests-16%20passing-0F9D63)
 ![Track](https://img.shields.io/badge/Telegraph%20Season%20II-Mission%2010%20Model%20Economy-7C5CFF)
 
 [Demo video](https://youtu.be/9FXMwIvaqvY) · [Hackathon rules](https://hackathon.telegraphprotocol.com/rules) · [Mission issue #198](https://github.com/telegraphprotocol/bounties/issues/198) · [Anjoman](https://anjoman.ai)
@@ -149,12 +149,29 @@ The lever here was not how many answers to buy, but **which miner to buy from**.
 
 Three currencies, 12 questions, one day, testnet. It shows the method works and surfaces real miner behaviour. It is not a general law about adaptive buying.
 
+## Use cases covered
+
+Just-Enough is built for **Mission 10, Model Economy (#198)**. It also covers Season II commercial use case **#22, Enterprise AI Performance & Economics Intelligence** (NVIDIA), with the part that exists today:
+
+| What #22 asks for | What Just-Enough does |
+|---|---|
+| Measure competing providers on real workloads | Grades every paid answer against a public ground truth, per provider |
+| Correctness, reliability, latency, cost per fulfilled task | `/scorecard` shows accuracy, answer rate, median and p95 latency, spend and cost per correct answer for each provider |
+| Find where a cheaper specialist matches the best | A provider within 2 points of the best accuracy at a lower cost per correct answer is labelled `equal-for-less` |
+| Stop paying for bad providers | A provider with enough graded answers and under 50% accuracy is labelled `drop`. The scorecard reports how much was spent on those |
+| Continuously reassess | Each benchmark keeps the previous results. `/api/scorecard` lists providers whose verdict or accuracy changed |
+
+On the real FX run, the scorecard labels Gauge best (12/12) and VerifyWire FX Now `drop` (0/24, $0.24 spent, 29% of the run).
+
+Honest limits: this is a measurement and routing tool. It has **no NVIDIA-specific integration**, and it has only been measured on FX rates. Latency is end-to-end per paid call, as seen by the buyer. It works for any intent that has a checkable truth, but each new intent needs a ground-truth source.
+
 ## Application
 
 | Page | Purpose |
 |---|---|
 | `/` | Landing page |
 | `/dashboard` | Run a benchmark, see the best policy, cost versus accuracy, and the policy summary |
+| `/scorecard` | Provider economics: accuracy, reliability, latency, cost per correct answer, verdicts, and changes since the previous run |
 | `/runs` | Every purchase: miner, value returned, error against the truth, receipt |
 | `/miners` | Ranked miners for any intent |
 | `/system` | Configuration health |
@@ -191,6 +208,7 @@ curl "localhost:3000/api/miners?intent=FX_NOW_EUR"
 |---|---|---|
 | POST | `/api/benchmark` | Run all policies. Body: `{ questions, budgetUsd, tolBps, currencies }` |
 | GET | `/api/results` | Latest summaries and raw runs |
+| GET | `/api/scorecard` | Per-provider economics and verdicts, plus changes since the previous run |
 | GET | `/api/miners?intent=FX_NOW_EUR` | Ranked miners for an intent |
 | GET | `/api/health` | Mode and configuration. No secrets |
 | POST | `/api/miner/ssl-verification` | Provider endpoint: TLS certificate check for a public host |
@@ -228,7 +246,7 @@ miner.yaml      provider manifest for the SSL endpoint
 ## Development
 
 ```bash
-npm test          # 12 unit tests, mock mode, no spend
+npm test          # 16 unit tests, mock mode, no spend
 npm run lint
 npm run build
 ```
