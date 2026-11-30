@@ -1,12 +1,14 @@
 import { BudgetExceeded, runBenchmark } from '@/lib/benchmark';
 import { saveJson } from '@/lib/store';
+import { mode } from '@/lib/telegraph';
 
 export async function POST(req: Request) {
   const b = (await req.json().catch(() => ({}))) as { questions?: number; budgetUsd?: number; tolBps?: number; currencies?: string[] };
-  const budgetUsd = Math.min(Number(b.budgetUsd ?? process.env.BUDGET_USD ?? 1), Number(process.env.BUDGET_USD ?? 2));
+  const cap = Number(process.env.BUDGET_USD ?? 1);   // hard cap per run, set in code (1 dollar)
+  const budgetUsd = Math.min(Number(b.budgetUsd ?? cap), cap);
   try {
     const out = await runBenchmark({ questions: Math.min(b.questions ?? 6, 60), budgetUsd, tolBps: b.tolBps, currencies: b.currencies });
-    await saveJson('results.json', { ...out, finishedAt: new Date().toISOString(), mode: process.env.PAYMENT_MODE ?? 'mock' });
+    await saveJson('results.json', { ...out, finishedAt: new Date().toISOString(), mode: mode() });
     return Response.json(out);
   } catch (e) {
     if (e instanceof BudgetExceeded) {
