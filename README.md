@@ -12,9 +12,17 @@ Just-Enough is a procurement router for the Telegraph miner network. It benchmar
 ![Tests](https://img.shields.io/badge/tests-12%20passing-0F9D63)
 ![Track](https://img.shields.io/badge/Telegraph%20Season%20II-Mission%2010%20Model%20Economy-7C5CFF)
 
-[Hackathon rules](https://hackathon.telegraphprotocol.com/rules) · [Mission issue #198](https://github.com/telegraphprotocol/bounties/issues/198) · [Anjoman](https://anjoman.ai)
+[Demo video](https://youtu.be/9FXMwIvaqvY) · [Hackathon rules](https://hackathon.telegraphprotocol.com/rules) · [Mission issue #198](https://github.com/telegraphprotocol/bounties/issues/198) · [Anjoman](https://anjoman.ai)
 
 </div>
+
+---
+
+## Demo video
+
+[![Just-Enough demo video](https://img.youtube.com/vi/9FXMwIvaqvY/hqdefault.jpg)](https://youtu.be/9FXMwIvaqvY)
+
+Watch on YouTube: https://youtu.be/9FXMwIvaqvY
 
 ---
 
@@ -191,7 +199,7 @@ curl "localhost:3000/api/miners?intent=FX_NOW_EUR"
 
 | Variable | Default | Description |
 |---|---|---|
-| `PAYMENT_MODE` | `mock` | `mock`, `apikey` or `escrow` |
+| `PAYMENT_MODE` | auto | `mock`, `apikey` or `escrow`. If unset: `apikey` when `ANJOMAN_API_KEY` is set, otherwise `mock` |
 | `TELEGRAPH_NODE` | devnode URL | Telegraph node |
 | `ANJOMAN_API_KEY` | empty | Required for `apikey` mode |
 | `AGENT_PRIVATE_KEY` | empty | Throwaway testnet key, `escrow` mode only |
@@ -213,6 +221,7 @@ lib/            policies, agree, benchmark, groundtruth, telegraph client, escro
 scripts/        fund-escrow, escrow-live, ssl-live
 test/           unit tests (policies, agreement, escrow, SSL host validation)
 data/           benchmark results (JSON, git-ignored)
+seed/           real results shipped with the repo, shown on a fresh deploy
 miner.yaml      provider manifest for the SSL endpoint
 ```
 
@@ -227,6 +236,14 @@ npm run build
 ## Provider endpoint
 
 `/api/miner/ssl-verification` is a Telegraph provider for `SSL_VERIFICATION_CERT`. It performs a real TLS handshake against a public hostname using the system CA store and returns whether the certificate is valid. Hosts are validated, and IPs and internal names are rejected. The manifest is in `miner.yaml`. It is **built but not yet registered**, because it needs a public deploy URL.
+
+## Deploying
+
+Import the repo on Vercel. The only variable needed for real paid calls is `ANJOMAN_API_KEY`. Caps and defaults are set in code.
+
+- **Mode:** With the key set, the app makes real paid calls. Without it, it runs in `mock` mode.
+- **Storage:** Vercel's code folder is read-only, so runtime results are written to the temp folder, per instance and not permanent. A copy of the real results in `seed/` is shown until new ones are written.
+- **Spend:** The API routes have no login. Anyone with the link can trigger paid calls, so keep the escrow balance small.
 
 ## Limitations
 
