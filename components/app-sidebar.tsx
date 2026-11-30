@@ -1,11 +1,11 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Activity, Gauge, ListOrdered, Pickaxe, type LucideIcon } from "lucide-react";
+import { Activity, Gauge, ListOrdered, Pickaxe, Scale, type LucideIcon } from "lucide-react";
 import { Logo } from "@/components/ui";
 
 const SECTIONS: { label: string; items: { href: string; label: string; icon: LucideIcon }[] }[] = [
-  { label: "Overview", items: [{ href: "/dashboard", label: "Benchmark", icon: Gauge }] },
+  { label: "Overview", items: [{ href: "/dashboard", label: "Benchmark", icon: Gauge }, { href: "/scorecard", label: "Economics", icon: Scale }] },
   { label: "Data", items: [{ href: "/runs", label: "Runs", icon: ListOrdered }, { href: "/miners", label: "Miners", icon: Pickaxe }] },
   { label: "System", items: [{ href: "/system", label: "Health", icon: Activity }] },
 ];

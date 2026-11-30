@@ -29,7 +29,7 @@ export default async function Landing() {
     <>
       <nav className="l-nav"><div className="wrap">
         <Logo />
-        <div className="l-links"><a href="#results">Results</a><a href="#policies">Policies</a><a href="#how">How it works</a></div>
+        <div className="l-links"><a href="#results">Results</a><a href="#policies">Policies</a><a href="#how">How it works</a><a href="#usecases">Use cases</a></div>
         <div className="l-actions"><a className="l-gh" href="https://github.com/ayushsingh82/Just-Enough" target="_blank" rel="noreferrer">GitHub</a><Link href="/dashboard" className="btn primary sm">Open app</Link></div>
       </div></nav>
       <section className="hero"><div className="wrap">
@@ -94,6 +94,19 @@ export default async function Landing() {
         <div className="steps3">
           {STEPS.map((x) => (<div className="step3" key={x.n}><span className="mono">{x.n}</span><h3>{x.title}</h3><p>{x.body}</p></div>))}
         </div>
+      </div></section>
+      <section className="section" id="usecases"><div className="wrap">
+        <span className="label">Use cases</span>
+        <h2>Continuous provider economics for teams running many AI providers.</h2>
+        <p className="lead">Season II commercial use case #22 (NVIDIA): measure competing providers on real workloads, then buy from the one that earns its price.</p>
+        <div className="cards">
+          <div className="card"><Scale className="ic" /><h3>Correctness and cost</h3><p>Every provider is graded against a public truth and scored on cost per successfully fulfilled task.</p></div>
+          <div className="card"><Coins className="ic" /><h3>Equal for less</h3><p>Finds the cheaper provider that matches the best one, so a smaller specialist can replace an expensive default.</p></div>
+          <div className="card"><Layers className="ic" /><h3>Reliability and latency</h3><p>Answer rate, median and p95 latency sit next to accuracy, so slow or flaky providers show up before they cost you.</p></div>
+          <div className="card"><ShieldCheck className="ic" /><h3>Reassessed every run</h3><p>Each run is compared with the previous one. A provider that degrades or improves is flagged.</p></div>
+        </div>
+        <div className="cta" style={{ marginTop: 24 }}><Link href="/scorecard" className="btn primary">Open provider economics <ArrowRight size={16} /></Link></div>
+        <p className="res-limit">Works on any intent with a checkable truth. Measured so far on FX rates only. No NVIDIA-specific integration yet.</p>
       </div></section>
       <section className="cta-band"><div className="wrap">
         <h2>See which policy earns its price.</h2>
