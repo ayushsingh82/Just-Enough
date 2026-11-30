@@ -1,5 +1,5 @@
 import { BudgetExceeded, runBenchmark } from '@/lib/benchmark';
-import { saveJson } from '@/lib/store';
+import { loadJson, saveJson } from '@/lib/store';
 import { mode } from '@/lib/telegraph';
 
 export async function POST(req: Request) {
@@ -8,6 +8,8 @@ export async function POST(req: Request) {
   const budgetUsd = Math.min(Number(b.budgetUsd ?? cap), cap);
   try {
     const out = await runBenchmark({ questions: Math.min(b.questions ?? 6, 60), budgetUsd, tolBps: b.tolBps, currencies: b.currencies });
+    const prev = await loadJson<{ runs?: unknown[]; partial?: boolean }>('results.json');
+    if (prev?.runs?.length && !prev.partial) await saveJson('results-prev.json', prev);
     await saveJson('results.json', { ...out, finishedAt: new Date().toISOString(), mode: mode() });
     return Response.json(out);
   } catch (e) {
