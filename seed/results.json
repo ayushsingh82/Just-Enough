@@ -1,0 +1,1193 @@
+{
+  "runs": [
+    {
+      "policy": "single",
+      "purchases": [
+        {
+          "minerId": "4283",
+          "minerName": "Gauge",
+          "ok": true,
+          "value": 0.911976,
+          "costUsd": 0.01,
+          "receiptHash": "0x871e58a7568f4813b75a7b6ebdc294a20fdeca67766903ce8d8adf2b7b39cb36",
+          "durationMs": 4886
+        }
+      ],
+      "finalValue": 0.911976,
+      "totalCostUsd": 0.01,
+      "questionId": "q1-EUR",
+      "truth": 0.91266,
+      "errorBps": 7.494576293472026,
+      "correct": true
+    },
+    {
+      "policy": "fixed3",
+      "purchases": [
+        {
+          "minerId": "4283",
+          "minerName": "Gauge",
+          "ok": true,
+          "value": 0.911976,
+          "costUsd": 0.01,
+          "receiptHash": "0x0fa3266cdbbd717caf7cc1a4ecefbbef2988505446b23b0e602b3f719015f1a3",
+          "durationMs": 2796
+        },
+        {
+          "minerId": "7370",
+          "minerName": "VerifyWire FX Now",
+          "ok": true,
+          "value": 1.0957,
+          "costUsd": 0.01,
+          "receiptHash": "0x326d17540e206659e208e66c433d42a5d724013f1f9bc46aeeb235513fbb035c",
+          "durationMs": 2576
+        },
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 0.91266,
+          "costUsd": 0.01,
+          "receiptHash": "0xf91e2152eab00e8fb4463d2ad33409593ffa1dda2b7909fd5e34c700d62cdad6",
+          "durationMs": 2592
+        }
+      ],
+      "finalValue": 0.91266,
+      "totalCostUsd": 0.03,
+      "questionId": "q1-EUR",
+      "truth": 0.91266,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "adaptive",
+      "purchases": [
+        {
+          "minerId": "4283",
+          "minerName": "Gauge",
+          "ok": true,
+          "value": 0.911976,
+          "costUsd": 0.01,
+          "receiptHash": "0x86c3714ba94643057a74a66c9d3979897f03d03406d675e45d42c2fb6d76de9e",
+          "durationMs": 4356
+        },
+        {
+          "minerId": "7370",
+          "minerName": "VerifyWire FX Now",
+          "ok": true,
+          "value": 1.0957,
+          "costUsd": 0.01,
+          "receiptHash": "0xc1e219f8bf86156458188a3ccc1f014f3c6a9853900630b6cd36b64f28f97447",
+          "durationMs": 2984
+        },
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 0.91266,
+          "costUsd": 0.01,
+          "receiptHash": "0x0f9773d78af8678a2a7f95a885b598f8a3f1f2d903f4ec42333fb48f3e3ab50f",
+          "durationMs": 2256
+        }
+      ],
+      "finalValue": 0.91266,
+      "totalCostUsd": 0.03,
+      "questionId": "q1-EUR",
+      "truth": 0.91266,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "single",
+      "purchases": [
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 1.4245,
+          "costUsd": 0.01,
+          "receiptHash": "0xcd5a2856e424998340959a31af2dc9a588ba4197469b7a6ebe96b07cd43e7456",
+          "durationMs": 2395
+        }
+      ],
+      "finalValue": 1.4245,
+      "totalCostUsd": 0.01,
+      "questionId": "q2-CAD",
+      "truth": 1.4245,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "fixed3",
+      "purchases": [
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 1.4245,
+          "costUsd": 0.01,
+          "receiptHash": "0x4353cfc30af92cbf781c3a64144544a72cc31646de6b31846a554b5230421b51",
+          "durationMs": 2184
+        },
+        {
+          "minerId": "7370",
+          "minerName": "VerifyWire FX Now",
+          "ok": true,
+          "value": 0.7020117888262429,
+          "costUsd": 0.01,
+          "receiptHash": "0x4457b3855c8644cb430d0191645eca64dc3d59d62a50ce2e9c00ad31d5960b03",
+          "durationMs": 3394
+        },
+        {
+          "minerId": "774921",
+          "minerName": "VeriReceipt Deterministic Oracle",
+          "ok": true,
+          "value": 1.4245,
+          "costUsd": 0.01,
+          "receiptHash": "0xe54a28b2ad3c76981e6812f0fc3c5fb5b6a015052b6a071962188a01e1f7a45d",
+          "durationMs": 2541
+        }
+      ],
+      "finalValue": 1.4245,
+      "totalCostUsd": 0.03,
+      "questionId": "q2-CAD",
+      "truth": 1.4245,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "adaptive",
+      "purchases": [
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 1.4245,
+          "costUsd": 0.01,
+          "receiptHash": "0xb20172db16d6ae2e886008474a5be2d36b336ff802ee160a432d56e772ae4a8c",
+          "durationMs": 1708
+        },
+        {
+          "minerId": "7370",
+          "minerName": "VerifyWire FX Now",
+          "ok": true,
+          "value": 0.7020117888262429,
+          "costUsd": 0.01,
+          "receiptHash": "0x50d7e6fbfd4e3904ed881a5246b16c57c600b22a25eadc63face45f7cd3c46b5",
+          "durationMs": 3051
+        },
+        {
+          "minerId": "774921",
+          "minerName": "VeriReceipt Deterministic Oracle",
+          "ok": true,
+          "value": 1.4245,
+          "costUsd": 0.01,
+          "receiptHash": "0xc6554a0072b3832f4dd2949a16ec5f8c9159b2ecc404b363fd76514584dc4ae7",
+          "durationMs": 2188
+        }
+      ],
+      "finalValue": 1.4245,
+      "totalCostUsd": 0.03,
+      "questionId": "q2-CAD",
+      "truth": 1.4245,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "single",
+      "purchases": [
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 10.2291,
+          "costUsd": 0.01,
+          "receiptHash": "0x8190839d9f1073edb445e6cfe094c3fbfa346068f1d7d2fe80c375fce9ddf6b6",
+          "durationMs": 3140
+        }
+      ],
+      "finalValue": 10.2291,
+      "totalCostUsd": 0.01,
+      "questionId": "q3-SEK",
+      "truth": 10.2291,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "fixed3",
+      "purchases": [
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 10.2291,
+          "costUsd": 0.01,
+          "receiptHash": "0x993b301ac148c03093acb93be5492e5be3de04bccd2d4364839cfef23f5bd0d1",
+          "durationMs": 1789
+        },
+        {
+          "minerId": "7370",
+          "minerName": "VerifyWire FX Now",
+          "ok": true,
+          "value": 0.097761,
+          "costUsd": 0.01,
+          "receiptHash": "0x9f2ca7e7d5adc76420c5756b6af9c77696001a1d728eb6a309b2dfe5b760fa9a",
+          "durationMs": 2787
+        },
+        {
+          "minerId": "774921",
+          "minerName": "VeriReceipt Deterministic Oracle",
+          "ok": true,
+          "value": 10.2291,
+          "costUsd": 0.01,
+          "receiptHash": "0x563dc0a73ca7ffa12ab2f7b08a0661dfade6bbfa2b0b2faa2a40374253f1bac7",
+          "durationMs": 2639
+        }
+      ],
+      "finalValue": 10.2291,
+      "totalCostUsd": 0.03,
+      "questionId": "q3-SEK",
+      "truth": 10.2291,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "adaptive",
+      "purchases": [
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 10.2291,
+          "costUsd": 0.01,
+          "receiptHash": "0x4cf07b3805b36037664d1ed499484dab587bd4b3186be7e4a919ea50a0ee7404",
+          "durationMs": 1707
+        },
+        {
+          "minerId": "7370",
+          "minerName": "VerifyWire FX Now",
+          "ok": true,
+          "value": 0.097761,
+          "costUsd": 0.01,
+          "receiptHash": "0xc1cff9f6c4371a29b038ed0f6bc3407349b755819a8dbecfbfdf5b74f36f4f65",
+          "durationMs": 2515
+        },
+        {
+          "minerId": "774921",
+          "minerName": "VeriReceipt Deterministic Oracle",
+          "ok": true,
+          "value": 10.2291,
+          "costUsd": 0.01,
+          "receiptHash": "0x2c4dbaaf4e4930fe0f17cc5180a8bb70469b683f488ae7eae62f6a97dcb1accd",
+          "durationMs": 2047
+        }
+      ],
+      "finalValue": 10.2291,
+      "totalCostUsd": 0.03,
+      "questionId": "q3-SEK",
+      "truth": 10.2291,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "single",
+      "purchases": [
+        {
+          "minerId": "4283",
+          "minerName": "Gauge",
+          "ok": true,
+          "value": 0.911976,
+          "costUsd": 0.01,
+          "receiptHash": "0x56bd630b0aa4fc28df623898cd9f68ef75360dacc5366e8c5a01aa1173982f33",
+          "durationMs": 3150
+        }
+      ],
+      "finalValue": 0.911976,
+      "totalCostUsd": 0.01,
+      "questionId": "q4-EUR",
+      "truth": 0.91266,
+      "errorBps": 7.494576293472026,
+      "correct": true
+    },
+    {
+      "policy": "fixed3",
+      "purchases": [
+        {
+          "minerId": "4283",
+          "minerName": "Gauge",
+          "ok": true,
+          "value": 0.911976,
+          "costUsd": 0.01,
+          "receiptHash": "0x861ed4c430b28f5911e9455c2b289565626515cf3df68358bfa66673a159172a",
+          "durationMs": 2718
+        },
+        {
+          "minerId": "7370",
+          "minerName": "VerifyWire FX Now",
+          "ok": true,
+          "value": 1.0957,
+          "costUsd": 0.01,
+          "receiptHash": "0x30a8543a7601d68b84f5c711f59e351df1bfee05afacfae38727f3e5fb2ebce9",
+          "durationMs": 2526
+        },
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 0.91266,
+          "costUsd": 0.01,
+          "receiptHash": "0xd750ae0cdbbbe2004a30b940ea064b723f1ad876ef137bcb606af7a42ce6a7fd",
+          "durationMs": 1794
+        }
+      ],
+      "finalValue": 0.91266,
+      "totalCostUsd": 0.03,
+      "questionId": "q4-EUR",
+      "truth": 0.91266,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "adaptive",
+      "purchases": [
+        {
+          "minerId": "4283",
+          "minerName": "Gauge",
+          "ok": true,
+          "value": 0.911976,
+          "costUsd": 0.01,
+          "receiptHash": "0x60b5fb231034d0fa20f9a406983a2568589dc1926a51a75da97977d6b66b3daa",
+          "durationMs": 3338
+        },
+        {
+          "minerId": "7370",
+          "minerName": "VerifyWire FX Now",
+          "ok": true,
+          "value": 1.0957,
+          "costUsd": 0.01,
+          "receiptHash": "0x29bd40d1635bca649212889dfa9a2eb69b7933321fd84008ef1a42bacc352ef1",
+          "durationMs": 3768
+        },
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 0.91266,
+          "costUsd": 0.01,
+          "receiptHash": "0x8026bf8815a8a11db465dfd59f640968dc301d00c77c383bc7cc075adccacdd6",
+          "durationMs": 1727
+        }
+      ],
+      "finalValue": 0.91266,
+      "totalCostUsd": 0.03,
+      "questionId": "q4-EUR",
+      "truth": 0.91266,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "single",
+      "purchases": [
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 1.4245,
+          "costUsd": 0.01,
+          "receiptHash": "0xcc2d4f44354505a9c9dc321ac9957dd487a3437aa881681e7964055128c8cdc3",
+          "durationMs": 1968
+        }
+      ],
+      "finalValue": 1.4245,
+      "totalCostUsd": 0.01,
+      "questionId": "q5-CAD",
+      "truth": 1.4245,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "fixed3",
+      "purchases": [
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 1.4245,
+          "costUsd": 0.01,
+          "receiptHash": "0x43c04af1f1eb4d7685aa53383b26024fcb3a415cc95e5afcf8a3237911a04add",
+          "durationMs": 2043
+        },
+        {
+          "minerId": "7370",
+          "minerName": "VerifyWire FX Now",
+          "ok": true,
+          "value": 0.7020117888262429,
+          "costUsd": 0.01,
+          "receiptHash": "0x6311a2277110494259a2cfc71e33f9138bec17287ad975be2fdd81179ce00529",
+          "durationMs": 3705
+        },
+        {
+          "minerId": "774921",
+          "minerName": "VeriReceipt Deterministic Oracle",
+          "ok": true,
+          "value": 1.4245,
+          "costUsd": 0.01,
+          "receiptHash": "0x5a9c77aa53d2deac33cffbf6b0539e8779c91649898cce57cfbe0aca5dd14343",
+          "durationMs": 2594
+        }
+      ],
+      "finalValue": 1.4245,
+      "totalCostUsd": 0.03,
+      "questionId": "q5-CAD",
+      "truth": 1.4245,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "adaptive",
+      "purchases": [
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 1.4245,
+          "costUsd": 0.01,
+          "receiptHash": "0xc1576bd0a3a081e007cb7195bf3c4de4c07d69c01ed69cb1250480a326535ae9",
+          "durationMs": 1477
+        },
+        {
+          "minerId": "7370",
+          "minerName": "VerifyWire FX Now",
+          "ok": true,
+          "value": 0.7020117888262429,
+          "costUsd": 0.01,
+          "receiptHash": "0x4d4181e2c191048a70bb04bd37e34003737f9deec80c6dec33b671a0a4880322",
+          "durationMs": 3120
+        },
+        {
+          "minerId": "774921",
+          "minerName": "VeriReceipt Deterministic Oracle",
+          "ok": true,
+          "value": 1.4245,
+          "costUsd": 0.01,
+          "receiptHash": "0xd22dfda25d50fab73fca1209f4a6ebbc1c0493ad21189d732c6c040c664bf3f5",
+          "durationMs": 2034
+        }
+      ],
+      "finalValue": 1.4245,
+      "totalCostUsd": 0.03,
+      "questionId": "q5-CAD",
+      "truth": 1.4245,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "single",
+      "purchases": [
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 10.2291,
+          "costUsd": 0.01,
+          "receiptHash": "0x14e5610eade3f86c9052d7953b06cd525f6aab30ddbdbfca1c9ffd0b492b5210",
+          "durationMs": 1611
+        }
+      ],
+      "finalValue": 10.2291,
+      "totalCostUsd": 0.01,
+      "questionId": "q6-SEK",
+      "truth": 10.2291,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "fixed3",
+      "purchases": [
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 10.2291,
+          "costUsd": 0.01,
+          "receiptHash": "0x459715d44cf9c3c195addd9ab8ee38f2e1fb70eb2f37e2254a0f61b4beb7171e",
+          "durationMs": 1969
+        },
+        {
+          "minerId": "7370",
+          "minerName": "VerifyWire FX Now",
+          "ok": true,
+          "value": 0.097761,
+          "costUsd": 0.01,
+          "receiptHash": "0x966dfb95e53853dfb5fdf1ac8d66f970f4cc0ae03918ccd63ce6352ada7705b1",
+          "durationMs": 2315
+        },
+        {
+          "minerId": "774921",
+          "minerName": "VeriReceipt Deterministic Oracle",
+          "ok": true,
+          "value": 10.2291,
+          "costUsd": 0.01,
+          "receiptHash": "0xd370c97f071afcdd192c2ce5db356f7a58f4029a50c229ee557cc07255264f37",
+          "durationMs": 2148
+        }
+      ],
+      "finalValue": 10.2291,
+      "totalCostUsd": 0.03,
+      "questionId": "q6-SEK",
+      "truth": 10.2291,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "adaptive",
+      "purchases": [
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 10.2291,
+          "costUsd": 0.01,
+          "receiptHash": "0x0bd89f7d3956d00f4a0bb3917f3da480399bd521f46ce5afe88b86a9b45953e3",
+          "durationMs": 2917
+        },
+        {
+          "minerId": "7370",
+          "minerName": "VerifyWire FX Now",
+          "ok": true,
+          "value": 0.097761,
+          "costUsd": 0.01,
+          "receiptHash": "0x7e78f7212fd201dbb18cf369ff08a00dc9bf4ac496b2e5aee03e8446eed117a7",
+          "durationMs": 2944
+        },
+        {
+          "minerId": "774921",
+          "minerName": "VeriReceipt Deterministic Oracle",
+          "ok": true,
+          "value": 10.2291,
+          "costUsd": 0.01,
+          "receiptHash": "0x594925e43b6d9abd67c22921ac3adec4f7d949b525019f9d4463a9aeb5348800",
+          "durationMs": 2831
+        }
+      ],
+      "finalValue": 10.2291,
+      "totalCostUsd": 0.03,
+      "questionId": "q6-SEK",
+      "truth": 10.2291,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "single",
+      "purchases": [
+        {
+          "minerId": "4283",
+          "minerName": "Gauge",
+          "ok": true,
+          "value": 0.911976,
+          "costUsd": 0.01,
+          "receiptHash": "0x3894cdd9c0af9372c39ef624f7b1cd4685c35ee46c7621f73402c86b0347a1fd",
+          "durationMs": 4909
+        }
+      ],
+      "finalValue": 0.911976,
+      "totalCostUsd": 0.01,
+      "questionId": "q7-EUR",
+      "truth": 0.91266,
+      "errorBps": 7.494576293472026,
+      "correct": true
+    },
+    {
+      "policy": "fixed3",
+      "purchases": [
+        {
+          "minerId": "4283",
+          "minerName": "Gauge",
+          "ok": true,
+          "value": 0.911976,
+          "costUsd": 0.01,
+          "receiptHash": "0xb1a14402241fb027d0a82ff99308292b7b51cabf6eff1288ea7d79e936fb765c",
+          "durationMs": 2742
+        },
+        {
+          "minerId": "7370",
+          "minerName": "VerifyWire FX Now",
+          "ok": true,
+          "value": 1.0957,
+          "costUsd": 0.01,
+          "receiptHash": "0x6d5bdf62183b30c65d1040cee31260a36359e25663bdbf4bc5c4290683557d95",
+          "durationMs": 3363
+        },
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 0.91266,
+          "costUsd": 0.01,
+          "receiptHash": "0xdf17f1df6de69ebfafda6d8861dd3c85cd4d05ef140000d858e96008d1eaf41e",
+          "durationMs": 2275
+        }
+      ],
+      "finalValue": 0.91266,
+      "totalCostUsd": 0.03,
+      "questionId": "q7-EUR",
+      "truth": 0.91266,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "adaptive",
+      "purchases": [
+        {
+          "minerId": "4283",
+          "minerName": "Gauge",
+          "ok": true,
+          "value": 0.911976,
+          "costUsd": 0.01,
+          "receiptHash": "0xedaa29c7080071364053bd8d98147b02dbe3cff2051c21d921a35554fdbfa47e",
+          "durationMs": 2985
+        },
+        {
+          "minerId": "7370",
+          "minerName": "VerifyWire FX Now",
+          "ok": true,
+          "value": 1.0957,
+          "costUsd": 0.01,
+          "receiptHash": "0xdf6a209674e7a6332717dd2e6e0263b2299b5bdacc9edc3ee610b097d0168d37",
+          "durationMs": 2540
+        },
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 0.91266,
+          "costUsd": 0.01,
+          "receiptHash": "0xf81806a4426e78a14561add01a76e63fd42895fb1060083b4486e6f4ef26f635",
+          "durationMs": 2412
+        }
+      ],
+      "finalValue": 0.91266,
+      "totalCostUsd": 0.03,
+      "questionId": "q7-EUR",
+      "truth": 0.91266,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "single",
+      "purchases": [
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 1.4245,
+          "costUsd": 0.01,
+          "receiptHash": "0x1181b218a75619b0db2a0e624485ba726a96f955edaab0d3d01be8e7ace9ae3b",
+          "durationMs": 1570
+        }
+      ],
+      "finalValue": 1.4245,
+      "totalCostUsd": 0.01,
+      "questionId": "q8-CAD",
+      "truth": 1.4245,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "fixed3",
+      "purchases": [
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 1.4245,
+          "costUsd": 0.01,
+          "receiptHash": "0xca71dac8c616e4025883504a55886cff202bb9c5d2c0d94d0c79f777ecb3c356",
+          "durationMs": 1528
+        },
+        {
+          "minerId": "7370",
+          "minerName": "VerifyWire FX Now",
+          "ok": true,
+          "value": 0.7020117888262429,
+          "costUsd": 0.01,
+          "receiptHash": "0x433f7a2fbd1d5c5c921aab76620309221e392acfd868abf4adbc038b90f487f6",
+          "durationMs": 5172
+        },
+        {
+          "minerId": "774921",
+          "minerName": "VeriReceipt Deterministic Oracle",
+          "ok": true,
+          "value": 1.4245,
+          "costUsd": 0.01,
+          "receiptHash": "0x5902bae59409406fb629276d9bceaf6d73a3fd80040be4c14b6d59978b5433f5",
+          "durationMs": 2184
+        }
+      ],
+      "finalValue": 1.4245,
+      "totalCostUsd": 0.03,
+      "questionId": "q8-CAD",
+      "truth": 1.4245,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "adaptive",
+      "purchases": [
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 1.4245,
+          "costUsd": 0.01,
+          "receiptHash": "0xa0ebe47c6a9284f97fd5d5ad2066e5e4c588118db2518cc57416923deedcf9fd",
+          "durationMs": 2073
+        },
+        {
+          "minerId": "7370",
+          "minerName": "VerifyWire FX Now",
+          "ok": true,
+          "value": 0.7020117888262429,
+          "costUsd": 0.01,
+          "receiptHash": "0x2e037d5853be5626e029c3c74163c3b15683aa76af2ef552a2a097861b5653a7",
+          "durationMs": 3393
+        },
+        {
+          "minerId": "774921",
+          "minerName": "VeriReceipt Deterministic Oracle",
+          "ok": true,
+          "value": 1.4245,
+          "costUsd": 0.01,
+          "receiptHash": "0xe0266448a2e9d1b3d16bf9cfa7ab5932ab1bb2d66f89ad10e52dfb3ed5a92e4f",
+          "durationMs": 1883
+        }
+      ],
+      "finalValue": 1.4245,
+      "totalCostUsd": 0.03,
+      "questionId": "q8-CAD",
+      "truth": 1.4245,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "single",
+      "purchases": [
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 10.2291,
+          "costUsd": 0.01,
+          "receiptHash": "0x42667f1ce71d44e397117ceeab552e5ab4ec9df2e0fc22f341eb273ac6914ae4",
+          "durationMs": 1784
+        }
+      ],
+      "finalValue": 10.2291,
+      "totalCostUsd": 0.01,
+      "questionId": "q9-SEK",
+      "truth": 10.2291,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "fixed3",
+      "purchases": [
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 10.2291,
+          "costUsd": 0.01,
+          "receiptHash": "0x54a77ab9cec286bed8d7bd562c0efccb6bc76ec4cefd31d7feeb47f9be4caccc",
+          "durationMs": 2709
+        },
+        {
+          "minerId": "7370",
+          "minerName": "VerifyWire FX Now",
+          "ok": true,
+          "value": 0.097761,
+          "costUsd": 0.01,
+          "receiptHash": "0x815b43d61271526f65517f794ff4080ad59507e70a5a029fd194288cc491eff4",
+          "durationMs": 4462
+        },
+        {
+          "minerId": "774921",
+          "minerName": "VeriReceipt Deterministic Oracle",
+          "ok": true,
+          "value": 10.2291,
+          "costUsd": 0.01,
+          "receiptHash": "0xac2932bc8343073ffd487b333870e178c255e9d053354b4919e5e01316c58477",
+          "durationMs": 3259
+        }
+      ],
+      "finalValue": 10.2291,
+      "totalCostUsd": 0.03,
+      "questionId": "q9-SEK",
+      "truth": 10.2291,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "adaptive",
+      "purchases": [
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 10.2291,
+          "costUsd": 0.01,
+          "receiptHash": "0xae96267175db8b06070ad5b66601366d1f0b84164f46e8bc8aac1d507f3907d9",
+          "durationMs": 2870
+        },
+        {
+          "minerId": "7370",
+          "minerName": "VerifyWire FX Now",
+          "ok": true,
+          "value": 0.097761,
+          "costUsd": 0.01,
+          "receiptHash": "0x8305ef1c90b863aa93ab6811b1510ea0ba397c450cc392a9725322be12945d51",
+          "durationMs": 4145
+        },
+        {
+          "minerId": "774921",
+          "minerName": "VeriReceipt Deterministic Oracle",
+          "ok": true,
+          "value": 10.2291,
+          "costUsd": 0.01,
+          "receiptHash": "0x5b2ff130a3d275219c43b9d388fe49c22a28200faf09b8fff1cb4d79f26c9ff3",
+          "durationMs": 3487
+        }
+      ],
+      "finalValue": 10.2291,
+      "totalCostUsd": 0.03,
+      "questionId": "q9-SEK",
+      "truth": 10.2291,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "single",
+      "purchases": [
+        {
+          "minerId": "4283",
+          "minerName": "Gauge",
+          "ok": true,
+          "value": 0.911976,
+          "costUsd": 0.01,
+          "receiptHash": "0x5fba94b8c4680eaa223819dbfff2751d1c14fb3ea030728829a0d4fec223ca34",
+          "durationMs": 3464
+        }
+      ],
+      "finalValue": 0.911976,
+      "totalCostUsd": 0.01,
+      "questionId": "q10-EUR",
+      "truth": 0.91266,
+      "errorBps": 7.494576293472026,
+      "correct": true
+    },
+    {
+      "policy": "fixed3",
+      "purchases": [
+        {
+          "minerId": "4283",
+          "minerName": "Gauge",
+          "ok": true,
+          "value": 0.911976,
+          "costUsd": 0.01,
+          "receiptHash": "0x7799852f83f853238512ea56a79417ba58d0d6a32e918d5a44a4eb4a1c898630",
+          "durationMs": 3114
+        },
+        {
+          "minerId": "7370",
+          "minerName": "VerifyWire FX Now",
+          "ok": true,
+          "value": 1.0957,
+          "costUsd": 0.01,
+          "receiptHash": "0x729d8b192b76ea8d140c13cfac1d1fbe47221cd4f68a849ad165989d7b916486",
+          "durationMs": 2788
+        },
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 0.91266,
+          "costUsd": 0.01,
+          "receiptHash": "0x99c7211259caf90c0c6767228928c05c8787a03d0a308391101f30556d9cb1ac",
+          "durationMs": 1954
+        }
+      ],
+      "finalValue": 0.91266,
+      "totalCostUsd": 0.03,
+      "questionId": "q10-EUR",
+      "truth": 0.91266,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "adaptive",
+      "purchases": [
+        {
+          "minerId": "4283",
+          "minerName": "Gauge",
+          "ok": true,
+          "value": 0.911976,
+          "costUsd": 0.01,
+          "receiptHash": "0x51cc63fe42ae6b4b8b4f4bcb63967ee9cb484bd7dd46d86026b37e8f5cde5d8a",
+          "durationMs": 3277
+        },
+        {
+          "minerId": "7370",
+          "minerName": "VerifyWire FX Now",
+          "ok": true,
+          "value": 1.0957,
+          "costUsd": 0.01,
+          "receiptHash": "0x324e638aa18475ee86930c867ba652f4eda91298fcfc5a7c82f0dc6cb5c98960",
+          "durationMs": 2522
+        },
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 0.91266,
+          "costUsd": 0.01,
+          "receiptHash": "0xdeab94aa64f520109c8cf7d8c535b21a0299b9b0d463ec3286e7367711f68521",
+          "durationMs": 1626
+        }
+      ],
+      "finalValue": 0.91266,
+      "totalCostUsd": 0.03,
+      "questionId": "q10-EUR",
+      "truth": 0.91266,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "single",
+      "purchases": [
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 1.4245,
+          "costUsd": 0.01,
+          "receiptHash": "0x46b90d53c1dfca0e95ec3f7c6cd43adc3c7309d78729a0f425522d85eb795116",
+          "durationMs": 2786
+        }
+      ],
+      "finalValue": 1.4245,
+      "totalCostUsd": 0.01,
+      "questionId": "q11-CAD",
+      "truth": 1.4245,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "fixed3",
+      "purchases": [
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 1.4245,
+          "costUsd": 0.01,
+          "receiptHash": "0xd75f0cfcadea7b1b52eb24545c68276ff69f998b0cdf786371a8923fb8167366",
+          "durationMs": 1917
+        },
+        {
+          "minerId": "7370",
+          "minerName": "VerifyWire FX Now",
+          "ok": true,
+          "value": 0.7020117888262429,
+          "costUsd": 0.01,
+          "receiptHash": "0xa2e5c4c3ce69ad8ea28cdd1493906e8dbab71b525415925564d6bc7c7ef5530e",
+          "durationMs": 3339
+        },
+        {
+          "minerId": "774921",
+          "minerName": "VeriReceipt Deterministic Oracle",
+          "ok": true,
+          "value": 1.4245,
+          "costUsd": 0.01,
+          "receiptHash": "0x6bdee03d09d6cbbce86112bfa6919d3cad20115681daa8339534b853ce8b8983",
+          "durationMs": 2253
+        }
+      ],
+      "finalValue": 1.4245,
+      "totalCostUsd": 0.03,
+      "questionId": "q11-CAD",
+      "truth": 1.4245,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "adaptive",
+      "purchases": [
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 1.4245,
+          "costUsd": 0.01,
+          "receiptHash": "0x00a49b846636a2a211fcac7624423779a2e0f87beb37a3515d19dc6434c405b7",
+          "durationMs": 2088
+        },
+        {
+          "minerId": "7370",
+          "minerName": "VerifyWire FX Now",
+          "ok": true,
+          "value": 0.7020117888262429,
+          "costUsd": 0.01,
+          "receiptHash": "0x679ac733f08e98c3203442519264a3b0db04b35671f3cb9f4fe09721a674c14c",
+          "durationMs": 3704
+        },
+        {
+          "minerId": "774921",
+          "minerName": "VeriReceipt Deterministic Oracle",
+          "ok": true,
+          "value": 1.4245,
+          "costUsd": 0.01,
+          "receiptHash": "0xee03a563098204d1bf383c6423364d94381b348150919df35f2d3b4470cdb5e8",
+          "durationMs": 2145
+        }
+      ],
+      "finalValue": 1.4245,
+      "totalCostUsd": 0.03,
+      "questionId": "q11-CAD",
+      "truth": 1.4245,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "single",
+      "purchases": [
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 10.2291,
+          "costUsd": 0.01,
+          "receiptHash": "0x77f8726cfebd44e6eaacf41e743d837252183a6bea840d1c8581638a0b1854a9",
+          "durationMs": 1919
+        }
+      ],
+      "finalValue": 10.2291,
+      "totalCostUsd": 0.01,
+      "questionId": "q12-SEK",
+      "truth": 10.2291,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "fixed3",
+      "purchases": [
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 10.2291,
+          "costUsd": 0.01,
+          "receiptHash": "0x986926d0f045d6de04fea320beaa3def1f637bf9e35c05cbab88f5e42adf90b1",
+          "durationMs": 1496
+        },
+        {
+          "minerId": "7370",
+          "minerName": "VerifyWire FX Now",
+          "ok": true,
+          "value": 0.097761,
+          "costUsd": 0.01,
+          "receiptHash": "0x92e2c4f5a34cb397bc91726d614956119f08625ba07ed02840a442d7694ae648",
+          "durationMs": 3224
+        },
+        {
+          "minerId": "774921",
+          "minerName": "VeriReceipt Deterministic Oracle",
+          "ok": true,
+          "value": 10.2291,
+          "costUsd": 0.01,
+          "receiptHash": "0x78e48c3b0a8cfc2dc444552ea072d5f926ac562e2a9d926caac52cb55aa0ffce",
+          "durationMs": 2383
+        }
+      ],
+      "finalValue": 10.2291,
+      "totalCostUsd": 0.03,
+      "questionId": "q12-SEK",
+      "truth": 10.2291,
+      "errorBps": 0,
+      "correct": true
+    },
+    {
+      "policy": "adaptive",
+      "purchases": [
+        {
+          "minerId": "7310043",
+          "minerName": "Atlas — public-data intelligence for routing, retail, weather, FX and CVEs",
+          "ok": true,
+          "value": 10.2291,
+          "costUsd": 0.01,
+          "receiptHash": "0x7507e547a39be052a49ff222a5c14fbe5b12dd8cfd2b38f5c0ceb00aafcc4c89",
+          "durationMs": 1626
+        },
+        {
+          "minerId": "7370",
+          "minerName": "VerifyWire FX Now",
+          "ok": true,
+          "value": 0.097761,
+          "costUsd": 0.01,
+          "receiptHash": "0x69293ef0f52245a669b94edd6841985dc9b9d2e26575c62da0efbcfa0cbc80e3",
+          "durationMs": 3063
+        },
+        {
+          "minerId": "774921",
+          "minerName": "VeriReceipt Deterministic Oracle",
+          "ok": true,
+          "value": 10.2291,
+          "costUsd": 0.01,
+          "receiptHash": "0xcae656e8e82a5a97678580574e9e8c5cf5318566be44fabc07f16d7a87da3065",
+          "durationMs": 2701
+        }
+      ],
+      "finalValue": 10.2291,
+      "totalCostUsd": 0.03,
+      "questionId": "q12-SEK",
+      "truth": 10.2291,
+      "errorBps": 0,
+      "correct": true
+    }
+  ],
+  "summaries": [
+    {
+      "policy": "single",
+      "n": 12,
+      "answered": 12,
+      "correct": 12,
+      "accuracy": 1,
+      "totalCostUsd": 0.11999999999999998,
+      "avgMinersBought": 1,
+      "costPerCorrectUsd": 0.009999999999999998
+    },
+    {
+      "policy": "fixed3",
+      "n": 12,
+      "answered": 12,
+      "correct": 12,
+      "accuracy": 1,
+      "totalCostUsd": 0.3600000000000001,
+      "avgMinersBought": 3,
+      "costPerCorrectUsd": 0.03000000000000001
+    },
+    {
+      "policy": "adaptive",
+      "n": 12,
+      "answered": 12,
+      "correct": 12,
+      "accuracy": 1,
+      "totalCostUsd": 0.3600000000000001,
+      "avgMinersBought": 3,
+      "costPerCorrectUsd": 0.03000000000000001
+    }
+  ],
+  "spentUsd": 0.8400000000000005,
+  "questions": 12,
+  "tolBps": 100,
+  "finishedAt": "2026-11-28T08:11:14.164Z",
+  "mode": "apikey"
+}
