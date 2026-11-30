@@ -1,98 +1,246 @@
+<div align="center">
+
 # Just-Enough
 
-**Buy only as many answers as you need.** Just-Enough is a procurement router for the Telegraph miner network. It benchmarks buying policies against ground truth and reports the metric that matters: **cost per verified correct answer**.
+**Buy only as many answers as you need.**
 
-- **Event:** Telegraph Hackathon Season II
-- **Mission:** 10 Model Economy, Route 2 (procurement, not selection)
-- **Network:** Ethereum Sepolia testnet. Results from testnet or mock mode are labelled as such.
+Just-Enough is a procurement router for the Telegraph miner network. It benchmarks buying policies against a public ground truth and reports the metric that matters: **cost per verified correct answer**.
 
-## Why
+![Network](https://img.shields.io/badge/Ethereum-Sepolia%20testnet-7C5CFF)
+![Framework](https://img.shields.io/badge/Next.js-App%20Router-111111)
+![Language](https://img.shields.io/badge/TypeScript-strict-363636)
+![Tests](https://img.shields.io/badge/tests-12%20passing-0F9D63)
+![Track](https://img.shields.io/badge/Telegraph%20Season%20II-Mission%2010%20Model%20Economy-7C5CFF)
 
-Agents either always buy one answer (cheap, sometimes wrong) or always buy several (reliable, wasteful). There is no evidence-based policy for how much to buy per question. Just-Enough measures it.
+[Hackathon rules](https://hackathon.telegraphprotocol.com/rules) · [Mission issue #198](https://github.com/telegraphprotocol/bounties/issues/198) · [Anjoman](https://anjoman.ai)
 
-## Policies
+</div>
+
+---
+
+## Why Just-Enough
+
+An agent that needs an answer can always buy one more. Nobody measures when that is worth it.
+
+| Problem | Just-Enough's answer |
+|---|---|
+| Buying one answer is cheap but sometimes wrong | Test it: grade every answer against a public reference. |
+| Buying several is reliable but wasteful | Test that too, at the same questions, with the same money. |
+| Is there a smarter middle? | An **adaptive** policy buys a third answer only when the first two disagree. Measure whether it pays off. |
+| Which miners earn their price? | Every paid answer is kept with its receipt, so accuracy and spend can be broken down per miner. |
+
+## How it works
+
+### System overview
+
+```mermaid
+flowchart LR
+    subgraph Input["Questions"]
+        Q["FX questions<br/>EUR, CAD, SEK"]
+        GT["Ground truth<br/>Frankfurter (ECB)"]
+    end
+
+    subgraph App["Just-Enough (Next.js)"]
+        RUN["benchmark.ts<br/>run every policy on every question"]
+        POL["policies.ts<br/>single, fixed3, adaptive"]
+        GUARD["Budget guard<br/>stop before overspending"]
+        SUM["Summaries<br/>accuracy, spend, cost per correct"]
+        STORE["store.ts<br/>results.json"]
+        UI["Dashboard, runs, miners"]
+    end
+
+    subgraph TG["Telegraph network (Sepolia)"]
+        NODE["Telegraph node<br/>ranked miners per intent"]
+        MIN["Miners<br/>FX_NOW_*"]
+    end
+
+    Q --> RUN
+    GUARD --> RUN
+    RUN --> POL
+    POL -->|"paid ask + receipt"| NODE --> MIN
+    GT --> RUN
+    RUN --> SUM --> STORE --> UI
+```
+
+### The three policies
+
+```mermaid
+flowchart TD
+    subgraph single
+        S1["Buy the top-ranked miner"] --> S2["Use its answer"]
+    end
+    subgraph fixed3
+        F1["Buy three miners"] --> F2["Take the median"]
+    end
+    subgraph adaptive
+        A1["Buy two miners"] --> A2{"Agree within<br/>tolerance?"}
+        A2 -- yes --> A3["Use the mean<br/>2 answers paid"]
+        A2 -- no --> A4["Buy a third<br/>and take the median"]
+    end
+```
 
 | Policy | Behaviour |
 |---|---|
 | `single` | Buy the top-ranked miner only |
 | `fixed3` | Always buy three and take the median |
-| `adaptive` | Buy two; buy a third only if they disagree beyond tolerance |
+| `adaptive` | Buy two. Buy a third only if they disagree beyond tolerance. Take the median |
 
-Each run is graded against a public reference value fetched at question time. Output: accuracy, total spend, average miners bought, and cost per verified correct answer.
+Each policy can try a few more miners if one fails to answer, up to a cap of four.
+
+### One benchmark question
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant B as Benchmark
+    participant G as Ground truth
+    participant N as Telegraph node
+    participant M as Miners
+
+    B->>G: Reference rate (for example USD to EUR)
+    B->>N: Ranked miners for FX_NOW_EUR
+    loop for each policy
+        B->>B: Check budget before paying
+        B->>M: Paid ask(s) chosen by the policy
+        M-->>B: Value + receipt hash
+        B->>B: Compare final value with the reference
+    end
+    B->>B: Record error, correctness, cost
+```
+
+An answer is **correct** when it is within the tolerance of the reference (default 100 basis points, 1%).
+
+## Evidence from a real paid run
+
+Real calls on Sepolia testnet through the Anjoman API, not mock mode. 12 questions across EUR, CAD and SEK, three policies each, graded against the ECB rate from Frankfurter. Total spend **$0.84**, one cent per answer, with a receipt hash on every purchase.
+
+| Policy | Accuracy | Miners bought (avg) | Total spend | Cost per correct answer |
+|---|---|---|---|---|
+| `single` | 12 of 12 | 1 | $0.12 | **$0.010** |
+| `fixed3` | 12 of 12 | 3 | $0.36 | $0.030 |
+| `adaptive` | 12 of 12 | 3 | $0.36 | $0.030 |
+
+All three were fully accurate here, so buying one top-ranked miner gave the same accuracy at a third of the cost.
+
+### Why adaptive did not help
+
+Adaptive only saves money when its first two answers usually agree. Here they never did, because one miner was wrong on every question:
+
+| Miner | Paid asks | Within 1% of the truth | Spend |
+|---|---|---|---|
+| Atlas | 32 | 32 | $0.32 |
+| VeriReceipt Deterministic | 16 | 16 | $0.16 |
+| Gauge | 12 | 12 | $0.12 |
+| VerifyWire FX Now | 24 | **0** | $0.24 |
+
+VerifyWire FX Now returned the **inverse rate** (for example 1.0957 instead of 0.9127) every time. It took 29% of the spend and contributed nothing correct. The first two answers disagreed on every question, so adaptive escalated to three each time.
+
+The lever here was not how many answers to buy, but **which miner to buy from**. A per-miner accuracy record that drops a miner after a few wrong answers would have cut this run's cost by about a third. That is the next thing to test, and it is not built yet.
+
+### Limits of this evidence
+
+Three currencies, 12 questions, one day, testnet. It shows the method works and surfaces real miner behaviour. It is not a general law about adaptive buying.
 
 ## Application
 
 | Page | Purpose |
 |---|---|
 | `/` | Landing page |
-| `/dashboard` | Run a benchmark, compare policies, cost-per-correct chart |
-| `/runs` | Every policy run with error versus ground truth |
+| `/dashboard` | Run a benchmark, see the best policy, cost versus accuracy, and the policy summary |
+| `/runs` | Every purchase: miner, value returned, error against the truth, receipt |
 | `/miners` | Ranked miners for any intent |
 | `/system` | Configuration health |
 
-## API
+## Quick start
 
-| Route | Method | Description |
-|---|---|---|
-| `/api/benchmark` | POST | Run all policies. Body: `{ questions, budgetUsd, tolBps, currencies }` |
-| `/api/results` | GET | Latest summaries and raw runs |
-| `/api/miners?intent=FX_NOW_EUR` | GET | Ranked miners for an intent |
-| `/api/miner/ssl-verification` | POST | Provider endpoint (miner track) |
-| `/api/health` | GET | Config check, no secrets |
-
-## Getting started
-
-Requires Node.js 20+.
+Requires Node.js 20 or newer.
 
 ```bash
 npm install
 cp .env.example .env.local
-npm run dev            # http://localhost:3000
+npm run dev          # http://localhost:3000
 ```
 
-Run a benchmark from the dashboard, or:
+It runs out of the box in `mock` mode, which makes no payments and returns fake numbers (clearly not evidence). For real paid calls set `PAYMENT_MODE=apikey` and an `ANJOMAN_API_KEY`, or use `escrow` (see below).
+
+### Try it
 
 ```bash
-curl -X POST localhost:3000/api/benchmark \
-  -H 'content-type: application/json' \
+# Run a benchmark: 6 questions, hard cap of 1 dollar
+curl -X POST localhost:3000/api/benchmark -H 'content-type: application/json' \
   -d '{"questions":6,"budgetUsd":1}'
+
+# Read the latest summaries and raw runs
 curl localhost:3000/api/results
+
+# Which miners serve an intent, best ranked first
+curl "localhost:3000/api/miners?intent=FX_NOW_EUR"
 ```
+
+## API
+
+| Method | Path | Description |
+|---|---|---|
+| POST | `/api/benchmark` | Run all policies. Body: `{ questions, budgetUsd, tolBps, currencies }` |
+| GET | `/api/results` | Latest summaries and raw runs |
+| GET | `/api/miners?intent=FX_NOW_EUR` | Ranked miners for an intent |
+| GET | `/api/health` | Mode and configuration. No secrets |
+| POST | `/api/miner/ssl-verification` | Provider endpoint: TLS certificate check for a public host |
 
 ## Configuration
 
 | Variable | Default | Description |
 |---|---|---|
-| `PAYMENT_MODE` | `mock` | `mock`, `escrow` or `apikey` |
+| `PAYMENT_MODE` | `mock` | `mock`, `apikey` or `escrow` |
 | `TELEGRAPH_NODE` | devnode URL | Telegraph node |
 | `ANJOMAN_API_KEY` | empty | Required for `apikey` mode |
-| `AGENT_PRIVATE_KEY` | empty | Throwaway testnet key for `escrow` mode |
-| `BUDGET_USD` | `1` | Hard spend cap per run |
+| `AGENT_PRIVATE_KEY` | empty | Throwaway testnet key, `escrow` mode only |
+| `BUDGET_USD` | `1` in `.env.example` (`2` if unset) | Hard spend cap per run. A request can lower it but not raise it |
 | `ASK_TIMEOUT_MS` | `20000` | Per-miner timeout |
 
-## Scripts
+The Anjoman API charges requests to an **escrow balance**, not your wallet. After claiming faucet USDC, deposit it into escrow in the Anjoman dashboard, or your calls stop with a $0.00 balance.
+
+For `escrow` mode, `AGENT_PRIVATE_KEY=0x... node scripts/fund-escrow.ts [usdc]` mints test USDC, approves it and deposits it. It needs a little Sepolia ETH for gas.
+
+## Project layout
+
+```
+app/            Next.js App Router
+  (app)/        dashboard, runs, miners, system (shared sidebar shell)
+  api/          benchmark, results, miners, health, miner/ssl-verification
+components/     sidebar, shared UI, illustrations
+lib/            policies, agree, benchmark, groundtruth, telegraph client, escrow rail, ssl, store
+scripts/        fund-escrow, escrow-live, ssl-live
+test/           unit tests (policies, agreement, escrow, SSL host validation)
+data/           benchmark results (JSON, git-ignored)
+miner.yaml      provider manifest for the SSL endpoint
+```
+
+## Development
 
 ```bash
-npm test      # unit tests (policies, agreement, escrow, SSL check)
+npm test          # 12 unit tests, mock mode, no spend
 npm run lint
 npm run build
 ```
 
-## Project structure
+## Provider endpoint
 
-```
-app/            Next.js App Router: pages and API routes
-components/     UI components
-lib/            policies, benchmark, escrow rail, Telegraph client, ground truth
-scripts/        live escrow and funding scripts
-test/           unit tests
-data/           benchmark results (JSON)
-```
+`/api/miner/ssl-verification` is a Telegraph provider for `SSL_VERIFICATION_CERT`. It performs a real TLS handshake against a public hostname using the system CA store and returns whether the certificate is valid. Hosts are validated, and IPs and internal names are rejected. The manifest is in `miner.yaml`. It is **built but not yet registered**, because it needs a public deploy URL.
 
 ## Limitations
 
-- Testnet and mock results are not production evidence. Sample sizes are small.
-- The API-key path is limited to 30 requests per minute; escrow is preferred for benchmarks.
-- Ground-truth APIs have their own latency; tolerance windows are documented in `ARCHITECTURE.md`.
+- Testnet only. Small sample: 12 questions, 3 currencies.
+- The benchmark measures how much to buy and which miners are accurate on FX rates. It does not claim the result carries over to other intents.
+- Ground truth comes from a public API with its own latency, so the tolerance window matters.
+- Per-miner filtering is a proposed next step, not a built feature.
+- The API-key path is rate limited to 30 requests per minute. Escrow is better for larger runs.
+- No authentication on the app's API routes. Run it locally or behind your own access control.
 
-See also `PLAN.md` and `ARCHITECTURE.md`.
+## Stack
+
+Next.js App Router, React, TypeScript, viem, lucide-react, the Telegraph and Anjoman APIs, Frankfurter.
+
+---
+
+Built for the [Telegraph Hackathon Season II](https://hackathon.telegraphprotocol.com), Mission 10 (Model Economy), Route 2: procurement, not selection. See `PLAN.md` and `ARCHITECTURE.md` for design notes.
